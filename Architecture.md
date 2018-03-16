@@ -1,6 +1,5 @@
 # IGEL Cloud Gateway
 
-[IGEL CLoud Gateway](../blob/master/Architecture/Bootcamp-Block-3a.jpg)
+<a href="../blob/master/Architecture/Bootcamp-Block-3a.jpg" target="_blank">IGEL Cloud Gateway</a>
 
 
-###(../blob/master/LICENSE)
