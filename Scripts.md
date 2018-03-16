@@ -4,7 +4,7 @@
 
 **Citrix StoreFront Idle Logoff Script**
 
-`
+```
 #!/bin/bash
 #
 # Daemon script to monitor and logoff Citrix StoreFront when there 
@@ -63,4 +63,4 @@ if [ -f /config/sessions/pnapp0_0 ] ; then
 fi
 sleep "$INCREMENT"
 done
-`
+```
