@@ -6,4 +6,4 @@ Message "Could not find hostname"
 
 ## Canon Scanning
 
-[IGELCanonScanning.docx](../blob/master/Various/https://github.com/IGEL-Community/IGEL-Community.github.io/blob/master/Various/IGELCanonScanning.docx)
+[IGELCanonScanning.docx](../blob/master/Various/IGELCanonScanning.docx)
