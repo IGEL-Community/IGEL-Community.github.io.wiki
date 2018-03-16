@@ -1,4 +1,4 @@
-**switch to external Analog or external Display Port**
+## switch to external Analog or external Display Port
 
 > System -> Firmware Customization -> Custom Commands -> Desktop Commands->Final Desktop Command
 
@@ -28,7 +28,7 @@ su -c "pacmd set-card-profile 1 off" user
 
 Please reboot the client afterwards so that the settings can take effect at boot time
 
-**set the hostname to serial number**
+## set hostname to serial number
 
 Add this script file to UMS filetransfer. Make sure the owner is set to root, the "executable" checkbox is set and the target directoy is /wfs/.
 
