@@ -1,1 +1,5 @@
-.https://github.com/falkheiland/falkheiland.github.io/blob/master/Various/FTPUpdateCouldNotFindHostname.pdf
+## Update from FTP update.igel.de failed
+
+Message "Could not find hostname" 
+
+[FTPUpdateCouldNotFindHostname.pdf](../blob/master/Various/FTPUpdateCouldNotFindHostname.pdf)
