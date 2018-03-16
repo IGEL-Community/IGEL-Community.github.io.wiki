@@ -1,5 +1,5 @@
 "Home":./Home
 Scripts
 * "Citrix":./Citrix
-* "Universal Management Suite (UMS)":./UMS
+* "UMS":./UMS
 * "Various":./Various
