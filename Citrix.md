@@ -1,4 +1,4 @@
-#  Citrix XenApp / XenDesktop
+# XenApp / XenDesktop
 
 **Citrix StoreFront Idle Logoff Script**
 
