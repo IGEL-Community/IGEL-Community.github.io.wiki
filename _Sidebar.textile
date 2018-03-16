@@ -1,2 +1,3 @@
 "Home":./Home
-"Scripts":./Scripts
+Scripts
+* "Citrix XenApp / XenDesktop":./Scripts
