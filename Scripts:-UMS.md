@@ -7,15 +7,15 @@ UMS Server 5.08.100 does now provide TLSv1.2 only:
 
 so UDLXV4 Devices are not able to use HTTPS Resources on UMS Server anymore.
 
- * edit "C:\Program Files (x86)\IGEL\RemoteManager\rmguiserver\conf\server.xml" Line 14
+ 1. edit "C:\Program Files (x86)\IGEL\RemoteManager\rmguiserver\conf\server.xml" Line 14
 
- * change:
-`...*sslEnabledProtocols="TLSv1.2"*...`
+ 2. change:
 
-* to:
-`...*sslEnabledProtocols="TLSv1,TLSv1.1,TLSv1.2"*...`
+* remove: `...*sslEnabledProtocols="TLSv1.2"*...`
 
- * Restart service IGELRMGUIServer
+* add: `...*sslEnabledProtocols="TLSv1,TLSv1.1,TLSv1.2"*...`
+
+ 3. Restart service IGELRMGUIServer
 
 ## PowerShell script to setup the Windows firewall on UMS-Server
 
