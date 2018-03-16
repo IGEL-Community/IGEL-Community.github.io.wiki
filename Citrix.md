@@ -1,4 +1,4 @@
-**Citrix StoreFront Idle Logoff Script**
+## Citrix StoreFront Idle Logoff Script
 
 ```
 #!/bin/bash
