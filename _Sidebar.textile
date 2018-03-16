@@ -1,9 +1,10 @@
 "Home":./Home
 Scripts
-* "Citrix":./Citrix
-* "Firmware Customization":./Firmware-Customization
-* "UMS":./UMS
-* "Various":./Various
+* "Citrix":./ScriptsCitrix
+* "Firmware Customization":./ScriptsFirmware-Customization
+* "UMS":./ScriptsUMS
+* "Various":./ScriptsVarious
 
 Resources
-* "Architecture":./Architecture
+* "Architecture":./ResourcesArchitecture
+* "Various":./ResourcesVarious
