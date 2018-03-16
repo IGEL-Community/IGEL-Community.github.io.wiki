@@ -1,4 +1,3 @@
 # IGEL Cloud Gateway
 
-
-![IGEL Cloud Gateway](../blob/master/Architecture/Bootcamp-Block-3a.jpg)
+[IGEL CLoud Gateway](../blob/master/Architecture/Bootcamp-Block-3a.jpg)
