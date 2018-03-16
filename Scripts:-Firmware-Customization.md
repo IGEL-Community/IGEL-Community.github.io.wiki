@@ -1,6 +1,12 @@
+## Enable Connection Bar
+
+> System > Firmware Customization > Custom Commands > Desktop Commands -> Final Desktop Command
+
+`sed -i -e 's/^;connectionbar/ConnectionBar/i' /services/ica/ICAClient/config/All_Regions.ini`
+
 ## switch to external Analog or external Display Port
 
-> System -> Firmware Customization -> Custom Commands -> Desktop Commands->Final Desktop Command
+> System -> Firmware Customization -> Custom Commands -> Desktop Commands -> Final Desktop Command
 
 external analog device:
 
