@@ -1,1 +1,1 @@
-# Welcome to the igelcommunity wiki!
+# Welcome to the IGELCOMMUNITY wiki!
