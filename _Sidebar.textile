@@ -4,3 +4,5 @@ Scripts
 * "Firmware Customization":./Firmware-Customization
 * "UMS":./UMS
 * "Various":./Various
+Resources
+* "Architecture":./Architecture
