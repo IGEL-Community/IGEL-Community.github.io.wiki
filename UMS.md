@@ -1,4 +1,4 @@
-**PowerShell script to setup the Windows firewall on UMS-Server**
+## PowerShell script to setup the Windows firewall on UMS-Server
 
 ```
 New-NetFirewallRule -Name "IGEL-UMS-In-TCP" -DisplayName "IGEL UMS TCP" -Direction Inbound -LocalPort 8443,9080,30001,30002 
