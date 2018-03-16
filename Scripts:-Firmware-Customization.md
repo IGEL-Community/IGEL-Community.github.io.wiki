@@ -1,4 +1,4 @@
-## Enable Connection Bar
+## Citrix XenApp / XenDektop - Enable Connection Bar:
 
 > System > Firmware Customization > Custom Commands > Desktop Commands -> Final Desktop Command
 
