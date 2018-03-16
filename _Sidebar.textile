@@ -1,5 +1,6 @@
 "Home":./Home
 Scripts
 * "Citrix":./Citrix
+* "Firmware Customization":./Firmware-Customization
 * "UMS":./UMS
 * "Various":./Various
