@@ -1,5 +1,7 @@
 ## Citrix XenApp / XenDektop - Enable Connection Bar:
 
+Note, this feature was introduced in Linux Receiver 13.4.
+
 > System > Firmware Customization > Custom Commands > Desktop Commands -> Final Desktop Command
 
 `sed -i -e 's/^;connectionbar/ConnectionBar/i' /services/ica/ICAClient/config/All_Regions.ini`
