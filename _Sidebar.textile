@@ -5,6 +5,9 @@ Scripts
 * "UMS":./Scripts:-UMS
 * "Various":./Scripts:-Various
 
+Profiles
+* "System":./Profiles:-System
+
 Resources
 * "Architecture":./Resources:-Architecture
 * "Various":./Resources:-Various
