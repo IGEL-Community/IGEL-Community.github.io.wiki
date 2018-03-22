@@ -49,3 +49,24 @@ killall postsetupd
 write_rmsettings
 chmod -x /wfs/hostname.sh
 ```
+
+## delete file "FileToDelete.txt"
+
+> System > Firmware Customization > Custom Commands > Desktop Commands -> Final Desktop Command
+
+```
+cd /path/to/file
+if [ -f FileToDelete.txt ];then
+rm FileToDelete.txt
+fi
+```
+
+## exchange driver for Ralink RT5572 with the ones from RT3572
+
+Poor WiFi connectivity with IGEL Connectivity Foot 2 with Ralink RT5572 USB WIFI Adapter
+
+> System > Firmware Customization > Custom Commands > Base Commands -> Initial Command
+
+```
+grep -q 5572 /etc/udev/rules.d/20-rt2800usb.rules || sed -i '/ATTR{idVendor}/ a ATTR{idVendor}=="148f",ATTR{idProduct}=="5572",GOTO="rt3572_load"' /etc/udev/rules.d/20-rt2800usb.rules
+```
