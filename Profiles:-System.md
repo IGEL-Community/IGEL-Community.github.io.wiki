@@ -6,6 +6,6 @@ if your WLAN is handling roaming
 
 > network.interfaces.wirelesslan.device0.lock_initial [x]
 
-## Wait for interfaces to come up
+## Do not wait for interfaces to come up
 
 > network.global.waitfor_interfaces [ ]
