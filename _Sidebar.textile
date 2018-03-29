@@ -1,13 +1,13 @@
 "Home":./Home
-**Scripts
+Scripts
 * "Citrix":./Scripts:-Citrix
 * "Firmware Customization":./Scripts:-Firmware-Customization
 * "UMS":./Scripts:-UMS
 * "Various":./Scripts:-Various
 
-**Profiles
+Profiles
 * "System":./Profiles:-System
 
-**Resources
+Resources
 * "Architecture":./Resources:-Architecture
 * "Various":./Resources:-Various
