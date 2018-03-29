@@ -1,4 +1,4 @@
-[IGEL Community](http://www.dabcc.com/image/IGEL-Community.png)
+![IGEL Community](http://www.dabcc.com/image/IGEL-Community.png)
 
 # Welcome to the IGEL Community Wiki!
 
