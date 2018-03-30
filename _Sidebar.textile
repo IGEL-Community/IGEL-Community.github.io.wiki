@@ -4,6 +4,7 @@ Scripts
 * "Firmware Customization":./Scripts:-Firmware-Customization
 * "UMS":./Scripts:-UMS
 * "Various":./Scripts:-Various
+* "Custom Commands":./Scripts:-Custom-Commands
 
 Profiles
 * "System":./Profiles:-System
