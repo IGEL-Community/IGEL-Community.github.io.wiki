@@ -4,6 +4,6 @@
 
 ### let network sleep for 10 seconds during boot
 
-system -> firmware customization -> custom commands -> network -> network initialization: 
+`system -> firmware customization -> custom commands -> network -> network initialization: `
 
-sleep 10
+`sleep 10`
