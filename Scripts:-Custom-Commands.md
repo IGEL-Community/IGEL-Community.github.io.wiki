@@ -42,6 +42,4 @@ system -> firmware customization -> custom commands -> network -> network initia
 
 `#Put this line to custom commands, DNS Ready`
 
-`sed -i 's/ SANAME=`get network.scepclient.cert${INST}.subjectaltname` /SANAME="`hostname`@domain.local"/' 
-
-/usr/sbin/scep_mkrequest`
+`sed -i 's/ SANAME=`get network.scepclient.cert${INST}.subjectaltname` /SANAME="`hostname`@domain.local"/' /usr/sbin/scep_mkrequest`
