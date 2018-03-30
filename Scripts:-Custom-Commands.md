@@ -6,25 +6,25 @@ system -> firmware customization -> custom commands -> network -> network initia
 
 `sleep 10`
 
-#This will set an IGEL Registry Parameter and reload the Config
+## This will set an IGEL Registry Parameter and reload the Config
 
-#SET Variables
-CONFIG="/config/bin/icaconfig"
+`#SET Variables`
+`CONFIG="/config/bin/icaconfig"`
  
-#Command for Set the param
-SET=setparam
+`#Command for Set the param`
+`SET=setparam`
  
-#Command for Config Reload
-SETUP=killwait_postsetupd
+`#Command for Config Reload`
+`SETUP=killwait_postsetupd`
  
-#What param should be filled
-CONFIG1=ica.pnlogin.desktop_folder_farm
+`#What param should be filled`
+`CONFIG1=ica.pnlogin.desktop_folder_farm`
 
-#Param Value
-VAL1=true
+`#Param Value`
+`VAL1=true`
 
-#Starting script
-#add everthing together
-$SET $CONFIG1 $VAL1
-$SETUP
-$CONFIG
+`#Starting script`
+`#add everthing together`
+`$SET $CONFIG1 $VAL1`
+`$SETUP`
+`$CONFIG`
