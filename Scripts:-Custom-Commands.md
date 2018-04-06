@@ -50,7 +50,9 @@ amixer -D pulse sset Master 100%
 
 **This line is for UD3-LX 50. It greps the available sink for HDMI sound and sets the default sink to it.**
 
-`su user -c 'pacmd set-default-sink "$(pacmd list-sinks | grep hdmi | grep name: | grep -o -P "(?<=<).*(?=>)")"'`
+```
+su user -c 'pacmd set-default-sink "$(pacmd list-sinks | grep hdmi | grep name: | grep -o -P "(?<=<).*(?=>)")"'
+```
 
 **This line is for UD6-LX 51. It sets the card profile to HDMI because there is no additinal sink for it.**
 
