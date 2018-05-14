@@ -1,5 +1,45 @@
 # IGEL OS 
 
+## Disable Wifi (wlan0) when ethernat (eth0) is pluged
+
+### LX V10
+
+system -> firmware customization -> custom commands -> base-> initialization:
+
+```
+echo '#!/bin/bash' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'if [ "$1" = "eth0" ]; then' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'case "$2" in' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'up)' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'nmcli radio wifi off' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'down)' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'nmcli radio wifi on' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'esac' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'fi' >> /etc/NetworkManager/dispatcher.d/99-wlan
+chmod +x /etc/NetworkManager/dispatcher.d/99-wlan
+```
+
+### LX V5
+
+system -> firmware customization -> custom commands -> base-> initialization:
+
+```
+echo '#!/bin/bash' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'if [ "$1" = "eth0" ]; then' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'case "$2" in' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'up)' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'nmcli nm wifi off' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'down)' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'nmcli nm wifi on' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'esac' >> /etc/NetworkManager/dispatcher.d/99-wlan
+echo 'fi' >> /etc/NetworkManager/dispatcher.d/99-wlan
+chmod +x /etc/NetworkManager/dispatcher.d/99-wlan
+```
+
 ## let network sleep for 10 seconds during boot
 
 system -> firmware customization -> custom commands -> network -> network initialization:
