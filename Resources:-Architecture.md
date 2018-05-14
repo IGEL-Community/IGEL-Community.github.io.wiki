@@ -12,6 +12,6 @@
 
 # Boot Process
 
-![Boot Process](https://raw.githubusercontent.com/IGEL-Community/IGEL-Community.github.io/master/Architecture/BootProcess.jpg)
+![Boot Process](https://raw.githubusercontent.com/IGEL-Community/IGEL-Community.github.io/master/Architecture/BootProcess.png)
 
 
