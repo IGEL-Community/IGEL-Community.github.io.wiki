@@ -1,6 +1,6 @@
 # IGEL OS 
 
-## Disable Wifi (wlan0) when ethernat (eth0) is pluged
+## Disable Wifi (wlan0) when ethernet (eth0) is pluged
 
 ### LX V10
 
