@@ -60,7 +60,7 @@ fi
 ```
 #!/bin/bash
 cd /wfs 
-RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-)
+RENAMEVAR=$(dmidecode -t Chassis | grep -i "Asset" | cut -c 12-)
 HOSTNAME=$(hostname)
 if [ "$RENAMEVAR" != "$HOSTNAME" ]
 then
