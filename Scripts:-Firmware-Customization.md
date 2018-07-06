@@ -36,18 +36,38 @@ su -c "pacmd set-card-profile 1 off" user
 
 Please reboot the client afterwards so that the settings can take effect at boot time
 
-## set hostname to serial number
+## set hostname to serial number from BIOS
 
-Add this script file to UMS filetransfer. Make sure the owner is set to root, the "executable" checkbox is set and the target directoy is /wfs/.
-
-> System -> Firmware Customization -> Custom Commands > ???
+> System -> Firmware Customization -> Custom Commands -> Base -> Initialization 
 
 ```
 #!/bin/bash
+cd /wfs 
 RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-);setparam network.dns.hostname $RENAMEVAR
+HOSTNAME=$(hostname)
+if [ "$RENAMEVAR" != "$HOSTNAME" ]
+then
+setparam network.dns.hostname $RENAMEVAR
 killall postsetupd
 write_rmsettings
-chmod -x /wfs/hostname.sh
+fi
+```
+
+## set hostname to asset tag from BIOS
+
+> System -> Firmware Customization -> Custom Commands -> Base -> Initialization 
+
+```
+#!/bin/bash
+cd /wfs 
+RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-);setparam network.dns.hostname $RENAMEVAR
+HOSTNAME=$(hostname)
+if [ "$RENAMEVAR" != "$HOSTNAME" ]
+then
+setparam network.dns.hostname $RENAMEVAR
+killall postsetupd
+write_rmsettings
+fi
 ```
 
 ## delete file "FileToDelete.txt"
