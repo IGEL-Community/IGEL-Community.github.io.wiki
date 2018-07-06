@@ -43,7 +43,7 @@ Please reboot the client afterwards so that the settings can take effect at boot
 ```
 #!/bin/bash
 cd /wfs 
-RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-);setparam network.dns.hostname $RENAMEVAR
+RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-)
 HOSTNAME=$(hostname)
 if [ "$RENAMEVAR" != "$HOSTNAME" ]
 then
@@ -60,7 +60,7 @@ fi
 ```
 #!/bin/bash
 cd /wfs 
-RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-);setparam network.dns.hostname $RENAMEVAR
+RENAMEVAR=$(dmidecode -t system | grep -i "serial" | cut -c 17-)
 HOSTNAME=$(hostname)
 if [ "$RENAMEVAR" != "$HOSTNAME" ]
 then
