@@ -286,7 +286,7 @@ EOF
 chmod +x /wfs/updatescript
 ```
 
-### Update
+### Reboot
 The second version will not compare firmware version. It will only reboot the device and relies on supported IGEL features. The idea is to use the "Automatic Update Check on Boot" option to check for firmware updates this option is available for http/s and ftp/s update sources through System -> Update -> Firmware Update. 
 ```
 systemd-run --unit="update-script" --on-calendar="Tue *-*-* 01:00:00" /wfs/updatescript
