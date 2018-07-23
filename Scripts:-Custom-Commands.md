@@ -228,7 +228,8 @@ In 24 hours on 7 days environments it could get challenging to find the right ti
 Put under Firmware Customization -> Custom Commands -> Desktop -> Final Desktop Command, following commands
 I came up with to different version for slightly different use cases. 
 
-### The first version is more complex. It will compare the current installed firmware version with the new assigned version and perform the update imminently. 
+### Compare
+The first version is more complex. It will compare the current installed firmware version with the new assigned version and perform the update imminently. 
 ```
 systemd-run --unit="update-script" --on-calendar="Tue *-*-* 01:00:00" /wfs/updatescript
 
@@ -285,7 +286,8 @@ EOF
 chmod +x /wfs/updatescript
 ```
 
-### The second version will not compare firmware version. It will only reboot the device and relies on supported IGEL features. The idea is to use the "Automatic Update Check on Boot" option to check for firmware updates this option is available for http/s and ftp/s update sources through System -> Update -> Firmware Update. 
+### Update
+The second version will not compare firmware version. It will only reboot the device and relies on supported IGEL features. The idea is to use the "Automatic Update Check on Boot" option to check for firmware updates this option is available for http/s and ftp/s update sources through System -> Update -> Firmware Update. 
 ```
 systemd-run --unit="update-script" --on-calendar="Tue *-*-* 01:00:00" /wfs/updatescript
 
