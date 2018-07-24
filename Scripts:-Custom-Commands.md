@@ -7,17 +7,19 @@
 system -> firmware customization -> custom commands -> base-> initialization:
 
 ```
-echo '#!/bin/bash' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'if [ "$1" = "eth0" ]; then' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'case "$2" in' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'up)' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'nmcli radio wifi off' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'down)' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'nmcli radio wifi on' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'esac' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'fi' >> /etc/NetworkManager/dispatcher.d/99-wlan
+cat <<"EOF" > /etc/NetworkManager/dispatcher.d/99-wlan
+#!/bin/bash
+if [ "$1" = "eth0" ]; then
+case "$2" in 
+up) 
+nmcli radio wifi off 
+;;
+down)
+nmcli radio wifi on
+;;
+esac
+fi
+EOF
 chmod +x /etc/NetworkManager/dispatcher.d/99-wlan
 ```
 
@@ -26,17 +28,19 @@ chmod +x /etc/NetworkManager/dispatcher.d/99-wlan
 system -> firmware customization -> custom commands -> base-> initialization:
 
 ```
-echo '#!/bin/bash' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'if [ "$1" = "eth0" ]; then' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'case "$2" in' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'up)' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'nmcli nm wifi off' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'down)' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'nmcli nm wifi on' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo ';;' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'esac' >> /etc/NetworkManager/dispatcher.d/99-wlan
-echo 'fi' >> /etc/NetworkManager/dispatcher.d/99-wlan
+cat <<"EOF" > /etc/NetworkManager/dispatcher.d/99-wlan
+#!/bin/bash
+if [ "$1" = "eth0" ]; then
+case "$2" in
+up)
+nmcli nm wifi off
+;;
+down)
+nmcli nm wifi on
+;;
+esac
+fi
+EOF
 chmod +x /etc/NetworkManager/dispatcher.d/99-wlan
 ```
 
@@ -98,7 +102,7 @@ su user -c 'pacmd set-default-sink "$(pacmd list-sinks | grep hdmi | grep name: 
 
 `su user -c "pacmd set-card-profile 0 output:hdmi-stereo-extra1"`
 
-**This line is for UD5-LX 40 which has also a differen sound profile for HDMI.**
+**This line is for UD5-LX 40 which has also a different sound profile for HDMI.**
 
 `su user -c "pacmd set-card-profile 0 output:hdmi-stereo"`
 
@@ -154,8 +158,6 @@ ACTION="automatic-update-file_${1}"
 LOGGER="logger -it ${ACTION}"
 
 #Starting script
-#exec </dev/null >/wfs/log 2>&1
-#set -x
 echo "Starting" | $LOGGER
 echo $FILESOURCE | $LOGGER
 if [ -n "$FILESOURCE" ]
@@ -181,12 +183,20 @@ chmod +x /tmp/automatic-update-file
 ## Use Case 
 Providing easy access to some device information so the user can read them out to a support admin (similar to BG Info) 
 
+## Things to consider 
+* User must be able to run the script. A custom Application is the most convenient way to archive this. 
+1. Create a new custom Application in System -> Firmware Customization -> Custom Application, name it e.g. "TC Info" 
+2. In TC Info -> Settings put in: 
+Icon Name: `/usr/share/icons/IGEL-Basic/categories/64/igel-network.png`
+Command: `/tmp/tcinfo`
+
+
 ## Script 
 Put under Firmware Customization -> Custom Commands -> Desktop -> Final Desktop Command, following commands
 
 ### LX5 
 ```
-cat <<"EOF" > /wfs/tcinfo
+cat <<"EOF" > /tmp/tcinfo
 #!/bin/bash
 notify-send-message -t 20000 -i /usr/share/icons/Mint-X/apps/32/network-settings.png \
 "Hostname: $(echo $HOSTNAME)" \
@@ -195,11 +205,11 @@ MAC: $(cat /sys/class/net/eth0/address)
 VERSION: $(cat /etc/firmware)"
 EOF
 
-chmod +x /wfs/tcinfo
+chmod +x /tmp/tcinfo
 ```
 ### LX10 
 ```
-cat <<"EOF" > /wfs/tcinfo
+cat <<"EOF" > /tmp/tcinfo
 #!/bin/bash
 notify-send-message -t 20000 -i /usr/share/icons/IGEL-Basic/categories/64/igel-network.png \
 "Hostname: $(cat /etc/hostname)" \
@@ -208,7 +218,7 @@ MAC: $(cat /sys/class/net/eth0/address)
 VERSION: $(cat /etc/os-release | grep VERSION= | egrep -o "([0-9]{1,}\.)+[0-9]{1,}")" 
 EOF
 
-chmod +x /wfs/tcinfo
+chmod +x /tmp/tcinfo
 ```
 
 # 24/7 idle Firmware update 
