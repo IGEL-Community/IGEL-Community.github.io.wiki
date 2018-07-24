@@ -78,9 +78,9 @@ sed -i 's/ SANAME=`get network.scepclient.cert${INST}.subjectaltname` /SANAME="`
 /usr/sbin/scep_mkrequest
 ```
 
-## Default Audio Output to HDMI or DP:
+## Default Audio Output to HDMI or DP: 
 
-### LX V10
+### LX V10 (Please Note: This can be done in IGEL Setup and UMS from IGEL Linux Firmware 10.03.500 and above) 
 
 put under Firmware Customization -> Custom Commands -> Desktop -> Final Desktop Command, following commands
 
