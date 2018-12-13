@@ -9,7 +9,7 @@ system -> firmware customization -> custom commands -> base-> initialization:
 ```
 cat <<"EOF" > /etc/NetworkManager/dispatcher.d/99-wlan
 #!/bin/bash
-if [ "$1" = "eth0" ]; then
+if [ "$1" = "eth0" -o "$1" = "eth1" ]; then
 case "$2" in 
 up) 
 nmcli radio wifi off 
@@ -30,7 +30,7 @@ system -> firmware customization -> custom commands -> base-> initialization:
 ```
 cat <<"EOF" > /etc/NetworkManager/dispatcher.d/99-wlan
 #!/bin/bash
-if [ "$1" = "eth0" ]; then
+if [ "$1" = "eth0" -o "$1" = "eth1" ]; then
 case "$2" in
 up)
 nmcli nm wifi off
