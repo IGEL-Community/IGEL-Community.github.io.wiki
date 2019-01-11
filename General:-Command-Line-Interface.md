@@ -15,5 +15,11 @@ messages file is not available.
 alternative command:
 
 ```
+journalctl -f
+```
+
+or:
+
+```
 dmesg -w
 ```
