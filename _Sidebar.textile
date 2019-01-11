@@ -1,6 +1,6 @@
 "Home":./Home
 General
-* cli (command line interface)
+* cli [command line interface]
 
 Scripts
 * "Citrix":./Scripts:-Citrix
