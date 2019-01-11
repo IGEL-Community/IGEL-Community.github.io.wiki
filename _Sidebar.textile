@@ -1,4 +1,7 @@
 "Home":./Home
+General
+* cli (command line interface)
+
 Scripts
 * "Citrix":./Scripts:-Citrix
 * "Firmware Customization":./Scripts:-Firmware-Customization
