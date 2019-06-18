@@ -207,15 +207,13 @@ EOF
 
 chmod +x /tmp/tcinfo
 ```
-### LX10 
+### LX10 and OS11
 ```
 cat <<"EOF" > /tmp/tcinfo
 #!/bin/bash
 notify-send-message -t 20000 -i /usr/share/icons/IGEL-Basic/categories/64/igel-network.png \
 "Hostname: $(cat /etc/hostname)" \
-IP: $(getmyip)
-MAC: $(cat /sys/class/net/eth0/address)
-VERSION: $(cat /etc/os-release | grep VERSION= | egrep -o "([0-9]{1,}\.)+[0-9]{1,}")" 
+"IP: $('getmyip')" 
 EOF
 
 chmod +x /tmp/tcinfo
