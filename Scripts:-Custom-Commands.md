@@ -339,7 +339,7 @@ chmod +x /wfs/updatescript
 
 system -> firmware customization -> custom commands -> post session:
 
-Under "Sesstion type" choose "Citrix" or "Citrix via Browser" and under "Post session command":
+Under "Sesstion type" choose "Citrix" or "Citrix via Browser" and under "Post session command" go for "Enter custom command here" and type:
 
 ```
 /config/sessions/pnlogoff0; sleep 1; /config/sessions/pnlogin0
