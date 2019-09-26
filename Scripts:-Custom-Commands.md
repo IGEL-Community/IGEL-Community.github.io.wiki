@@ -334,6 +334,7 @@ chmod +x /wfs/updatescript
 ```
 
 ## Activate Fast User Switching for Citrix Sessions
+This will speed up the process of logging off and re-providing the login window.
 
 ### LX V10 / V11
 
