@@ -332,4 +332,15 @@ EOF
 
 chmod +x /wfs/updatescript
 ```
-  
+
+## Activate Fast User Switching for Citrix Sessions
+
+### LX V10 / V11
+
+system -> firmware customization -> custom commands -> post session:
+
+Under "Sesstion type" choose "Citrix" or "Citrix via Browser" and under "Post session command":
+
+```
+/config/sessions/pnlogoff0; sleep 1; /config/sessions/pnlogin0
+```
