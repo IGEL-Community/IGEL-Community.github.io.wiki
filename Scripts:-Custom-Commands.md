@@ -150,7 +150,7 @@ cat <<"EOF" > /tmp/automatic-update-file
 #!/bin/bash
 
 sleep 1
-FILESOURCE=$(find /media \( -iname "lxiv.inf" -o -iname "osiv.inf" \) -printf '%h\n' | head -1)
+FILESOURCE=$(find /media \( -iname "lxiv.inf" -o -iname "osiv.inf" -o -iname "lxos.inf" \) -printf '%h\n' | head -1)
 
 #Logging action
 ACTION="automatic-update-file_${1}"
@@ -162,7 +162,7 @@ echo "Starting" | $LOGGER
 echo $FILESOURCE | $LOGGER
 if [ -n "$FILESOURCE" ]
 then
-        echo "IGEL LX10 Firmware files found at" $FILESOURCE | $LOGGER
+        echo "IGEL Firmware files found at" $FILESOURCE | $LOGGER
         setparam update.protocol file
         setparam update.file.path $FILESOURCE
         killall setupd
@@ -170,7 +170,7 @@ then
         export XAUTHORITY=/var/run/lightdm/root/:0
         source /etc/igel/update/automatic-run
 else
-        echo "No IGEL LX10 Firmware found" | $LOGGER
+        echo "No IGEL Firmware found" | $LOGGER
         exit 1
 fi
 EOF
