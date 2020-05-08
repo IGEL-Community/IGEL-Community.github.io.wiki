@@ -1,4 +1,4 @@
-## Re-enable TLSv1 and TLSv1.1 on UMS 5.08.100
+## Re-enable TLSv1 and TLSv1.1 on UMS tested on 5.08.100 - 6.04.120
 
 UMS Server 5.08.100 does now provide TLSv1.2 only:
 
