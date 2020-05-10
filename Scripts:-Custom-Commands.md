@@ -1,5 +1,13 @@
 # IGEL OS 
 
+## remove licences from device
+
+```
+mount -o remount,rw /license
+rm /license/dsa/licenses/*.lic
+mount -o remount,ro /license
+```
+
 ## Disable Wifi (wlan0) when ethernet (eth0) is pluged
 
 ### LX V10
