@@ -371,7 +371,7 @@ Enables automatic enrollment for IGEL endpoints connected to ICG. Also useful if
 ** STRUCTURETAG = New structure tag. If the script was successful it will be visible in the UMS console.
 ** RETRIES = How often should the script retire if ICGADDRESS is not reachable.
 ** WAIT = How long should the script wait in-between RETRIES. E.g. 30s for seconds, 30m for minutes, 30h for hours, 30d for days.
-Please find a ready to use UMS Profile here:  
+Please find a ready to use UMS Profile here: [CC-AutomaticICGRegistration.zip](https://github.com/IGEL-Community/IGEL-Community.github.io/blob/master/CC-AutomaticICGRegistration.zip)
 
 ## Script 
 Put under Firmware Customization -> Custom Commands -> Network -> Final Network Command:
