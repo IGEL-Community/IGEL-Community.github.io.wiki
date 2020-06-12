@@ -353,3 +353,71 @@ Under "Sesstion type" choose "Citrix" or "Citrix via Browser" and under "Post se
 ```
 /config/sessions/pnlogoff0; sleep 1; /config/sessions/pnlogin0
 ```
+
+# ICG automatic registration
+## Use case
+Enables automatic enrollment for IGEL endpoints connected to ICG. Also useful if the root certificate for ICG must be exchanged, because changing the root certificate will lose the trust between endpoints and ICG. In that case all endpoints must be register again to be able to connect.
+
+## Requirements
+* Written for IGEL OS11. Tested on OS11 and OS10.
+* A Firmware version which includes the tool /sbin/icg-config. It should be included in all OS10 version, but was absent in the beginning of OS11. It was reintroduced in 11.03.500. It is possible to extract the tool from the current version and add it to an older version via UMS file transfer. The needed files are /sbin/icg-config and a helper library /usr/lib/x86_64-linux-gnu/libwebsockets.so.
+
+## Things to consider
+* To make it useful in case of an root certificate exchange, it must be placed on the endpoints before the current certificate expires or the UMS must be able to reach the devices via other means e.g. a VPN connection.
+* The ICG single/mass deployment key can be saved encrypted in the profile. In local terminal on IGEL OS the encrypt command is ```setcryptparam system.environment_variables.fixvariable0.value MYSECRETKEY```. Then to read out the crypted key: ```get system.environment_variables.fixvariable0.value```.
+* The script needs some global variables to be present in System -> Firmware Customization -> Environment Variables -> Predefined (case sensitive):
+** KEY  =  Encrypted ICG single or multi pass key.
+** ICGADDRESS = ICG address to connect to.
+** STRUCTURETAG = New structure tag. If the script was successful it will be visible in the UMS console.
+** RETRIES = How often should the script retire if ICGADDRESS is not reachable.
+** WAIT = How long should the script wait in-between RETRIES. E.g. 30s for seconds, 30m for minutes, 30h for hours, 30d for days.
+Please find a ready to use UMS Profile here:  
+
+## Script 
+Put under Firmware Customization -> Custom Commands -> Network -> Final Network Command:
+
+```
+cat <<"EOF" > /tmp/icg-autoregister
+#!/bin/bash 
+
+DECRYPTKEY=$(getcrypt system.environment_variables.fixvariable0.value)
+RUNONCE=$(get system.remotemanager.ums_structure_tag)
+ONLINECHECK=$(probeport $ICGADDRESS 8443)
+
+#Logging action
+ACTION="icg-autoregister_${1}"
+#output to systemlog with ID amd tag
+LOGGER="logger -it ${ACTION}"
+
+#Starting script
+echo "Starting" | $LOGGER
+
+#start retry loop 
+until [  $RETRIES -lt 0 ]; do
+    if [ "$ONLINECHECK" == "Connection successful" ]; then
+        echo "ICG reachable, checking Structure Tag" | $LOGGER
+        if [  "$RUNONCE" != "$STRUCTURETAG" ]; then
+            echo "Structure Tag does not metch, starting ICG registration" | $LOGGER
+            REGISTER=$(/sbin/icg-config -s $ICGADDRESS -o $DECRYPTKEY 2>&1)
+            if [ -n "$REGISTER" ]; then
+                echo "ICG registration failed with message: $REGISTER" | $LOGGER
+            else
+                echo "ICG registration succsessful, changing Structure Tag" | $LOGGER   
+                setparam system.remotemanager.ums_structure_tag $STRUCTURETAG 2>&1 | $LOGGER
+                write_rmsettings 2>&1 | $LOGGER
+                # reboot
+            fi
+        else
+            echo "Structure Tag already up to date (abort)" | $LOGGER
+        fi
+        exit 1
+    else
+        echo "ICG at $ICGADDRESS not reachable, waiting" $WAIT "Retries left =" $RETRIES | $LOGGER
+        let RETRIES-=1
+        sleep $WAIT
+    fi
+done
+EOF
+chmod +x /tmp/icg-autoregister
+/tmp/icg-autoregister
+```
