@@ -366,11 +366,11 @@ Enables automatic enrollment for IGEL endpoints connected to ICG. Also useful if
 * To make it useful in case of an root certificate exchange, it must be placed on the endpoints before the current certificate expires or the UMS must be able to reach the devices via other means e.g. a VPN connection.
 * The ICG single/mass deployment key can be saved encrypted in the profile. In local terminal on IGEL OS the encrypt command is ```setcryptparam system.environment_variables.fixvariable0.value MYSECRETKEY```. Then to read out the crypted key: ```get system.environment_variables.fixvariable0.value```.
 * The script needs some global variables to be present in System -> Firmware Customization -> Environment Variables -> Predefined (case sensitive):
-** KEY  =  Encrypted ICG single or multi pass key.
-** ICGADDRESS = ICG address to connect to.
-** STRUCTURETAG = New structure tag. If the script was successful it will be visible in the UMS console.
-** RETRIES = How often should the script retire if ICGADDRESS is not reachable.
-** WAIT = How long should the script wait in-between RETRIES. E.g. 30s for seconds, 30m for minutes, 30h for hours, 30d for days.
+* KEY  =  Encrypted ICG single or multi pass key.
+* ICGADDRESS = ICG address to connect to.
+* STRUCTURETAG = New structure tag. If the script was successful it will be visible in the UMS console.
+* RETRIES = How often should the script retire if ICGADDRESS is not reachable.
+* WAIT = How long should the script wait in-between RETRIES. E.g. 30s for seconds, 30m for minutes, 30h for hours, 30d for days.
 Please find a ready to use UMS Profile here: [CC-AutomaticICGRegistration.zip](https://github.com/IGEL-Community/IGEL-Community.github.io/blob/master/CC-AutomaticICGRegistration.zip)
 
 ## Script 
