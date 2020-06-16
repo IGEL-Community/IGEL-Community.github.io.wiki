@@ -419,5 +419,5 @@ until [  $RETRIES -lt 0 ]; do
 done
 EOF
 chmod +x /tmp/icg-autoregister
-/tmp/icg-autoregister
+/tmp/icg-autoregister &
 ```
