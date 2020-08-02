@@ -2,6 +2,9 @@
 General
 * "Command Line Interface":./General:-Command-Line-Interface
 
+Custom Partitions
+* "Building Custom Partition Scripts":./Custom-Partitions
+
 Scripts
 * "Citrix":./Scripts:-Citrix
 * "Firmware Customization":./Scripts:-Firmware-Customization
